@@ -26,4 +26,4 @@ Use a ComfyUI installation with TextEncodeQwenImageEditPlus and FluxKontextMulti
 
 [workflow_api.json](workflow_api.json) is an API prompt graph. Node 101:9 sets the edit instruction. Node 101:14 fixes the seed at 303 and runs 40 Euler steps at CFG 4. Change one variable per run. Compare the handle, seam and paint against the input. The image scaling node can change resolution, so align the outputs before measuring displacement.
 
-This reduced graph has been checked offline only. The animation traces selected nodes and shows no generated output. No weights or production presets are distributed. Adapted from my automotive workflow with AI assistance.
+The animation traces selected nodes and shows no generated output. No weights or production presets are distributed. Adapted from my automotive workflow with AI assistance.
