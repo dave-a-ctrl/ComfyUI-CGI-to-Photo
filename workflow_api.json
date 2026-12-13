@@ -1,0 +1,179 @@
+{
+  "1": {
+    "inputs": {
+      "image": "reference.png"
+    },
+    "class_type": "LoadImage"
+  },
+  "44": {
+    "inputs": {
+      "filename_prefix": "CGI_study",
+      "images": [
+        "101:15",
+        0
+      ]
+    },
+    "class_type": "SaveImage"
+  },
+  "100:3": {
+    "inputs": {
+      "unet_name": "qwen_image_edit_2511_fp8mixed.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader"
+  },
+  "100:4": {
+    "inputs": {
+      "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader"
+  },
+  "100:5": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader"
+  },
+  "100:6": {
+    "inputs": {
+      "shift": 3.1,
+      "sampling": "flow",
+      "model": [
+        "100:3",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingAuraFlow"
+  },
+  "100:7": {
+    "inputs": {
+      "strength": 1,
+      "pre_cfg": false,
+      "model": [
+        "100:6",
+        0
+      ]
+    },
+    "class_type": "CFGNorm"
+  },
+  "101:2": {
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "FluxKontextImageScale"
+  },
+  "101:9": {
+    "inputs": {
+      "prompt": "Photograph this painted door panel in soft studio light. Preserve the handle, contour, panel gap and paint color.",
+      "clip": [
+        "100:4",
+        0
+      ],
+      "vae": [
+        "100:5",
+        0
+      ],
+      "image1": [
+        "101:2",
+        0
+      ]
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "101:10": {
+    "inputs": {
+      "prompt": "",
+      "clip": [
+        "100:4",
+        0
+      ],
+      "vae": [
+        "100:5",
+        0
+      ],
+      "image1": [
+        "101:2",
+        0
+      ]
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "101:11": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "101:9",
+        0
+      ]
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "101:12": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "101:10",
+        0
+      ]
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "101:13": {
+    "inputs": {
+      "pixels": [
+        "101:2",
+        0
+      ],
+      "vae": [
+        "100:5",
+        0
+      ]
+    },
+    "class_type": "VAEEncode"
+  },
+  "101:14": {
+    "inputs": {
+      "seed": 303,
+      "steps": 40,
+      "cfg": 4.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "100:7",
+        0
+      ],
+      "positive": [
+        "101:11",
+        0
+      ],
+      "negative": [
+        "101:12",
+        0
+      ],
+      "latent_image": [
+        "101:13",
+        0
+      ]
+    },
+    "class_type": "KSampler"
+  },
+  "101:15": {
+    "inputs": {
+      "samples": [
+        "101:14",
+        0
+      ],
+      "vae": [
+        "100:5",
+        0
+      ]
+    },
+    "class_type": "VAEDecode"
+  }
+}
