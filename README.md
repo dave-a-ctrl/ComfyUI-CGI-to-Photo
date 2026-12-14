@@ -8,6 +8,10 @@ A minimal Qwen Image Edit experiment for testing whether a lighting edit preserv
 
 ![Test panel with a handle and a vertical seam](reference.png)
 
+## My contribution
+
+I reduced the edit workflow to one input and a fixed seed so I could inspect changes to the handle, panel gap and paint independently of the rest of the production pipeline.
+
 ## Run locally
 
 Use a ComfyUI installation with TextEncodeQwenImageEditPlus and FluxKontextMultiReferenceLatentMethod. Supply compatible weights separately under ComfyUI/models.
@@ -27,3 +31,7 @@ Use a ComfyUI installation with TextEncodeQwenImageEditPlus and FluxKontextMulti
 [workflow_api.json](workflow_api.json) is an API prompt graph. Node 101:9 sets the edit instruction. Node 101:14 fixes the seed at 303 and runs 40 Euler steps at CFG 4. Change one variable per run. Compare the handle, seam and paint against the input. The image scaling node can change resolution, so align the outputs before measuring displacement.
 
 The animation traces selected nodes and shows no generated output. No weights or production presets are distributed. Adapted from my automotive workflow with AI assistance.
+
+## Usage rights
+
+The [MIT license](LICENSE) covers my Python code, tests and original code examples. The ComfyUI graph is an adaptation. Check the original workflow and model terms before redistributing them. Documentation, artwork, images and video are excluded from the code license. All rights reserved where applicable. Third-party components retain their own licenses.
