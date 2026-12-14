@@ -2,9 +2,9 @@
 
 [![Graph check](https://github.com/dave-a-ctrl/ComfyUI-CGI-to-Photo/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/dave-a-ctrl/ComfyUI-CGI-to-Photo/actions/workflows/checks.yml)
 
-![Four selected steps in the 15-node Qwen edit graph](media/demo.gif)
+![Four selected steps in the 15-node Qwen edit graph](media/cover.png)
 
-[Video · 6 seconds](media/demo.mp4) · [Still image](media/cover.png) · [Portfolio](https://github.com/dave-a-ctrl/dave-a-ctrl)
+[Portfolio](https://github.com/dave-a-ctrl/dave-a-ctrl)
 
 A minimal Qwen Image Edit experiment for testing whether a lighting edit preserves a product's contours. The included panel is a synthetic **input**, so the gap and handle positions are known.
 
