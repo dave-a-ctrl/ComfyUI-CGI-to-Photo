@@ -1,5 +1,7 @@
 # ComfyUI · CGI to Photo
 
+[![Graph check](https://github.com/dave-a-ctrl/ComfyUI-CGI-to-Photo/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/dave-a-ctrl/ComfyUI-CGI-to-Photo/actions/workflows/checks.yml)
+
 ![Four selected steps in the 15-node Qwen edit graph](media/demo.gif)
 
 [Video · 6 seconds](media/demo.mp4) · [Still image](media/cover.png) · [Portfolio](https://github.com/dave-a-ctrl/dave-a-ctrl)
